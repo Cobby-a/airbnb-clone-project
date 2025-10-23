@@ -59,3 +59,17 @@ The Continuous Integration/Continuous Deployment (CI/CD) platform used to automa
 | **Bookings** | `id` (PK), `user_id` (FK to Users), `property_id` (FK to Properties), `check_in_date`, `status` (e.g., Pending, Confirmed) | **One-to-One:** Belongs to one **User** (Guest) and one **Property**. **One-to-One:** A Booking can have one associated **Payment**. |
 | **Reviews** | `id` (PK), `user_id` (FK to Users), `property_id` (FK to Properties), `rating` (1-5), `comment` | **One-to-One:** Belongs to one **User** and one **Property**. **One-to-Many:** A **Property** can have many **User** ratings.|
 | **Payments** | `id` (PK), `booking_id` (FK to Bookings), `amount`, `transaction_status`, `payment_method` | **One-to-One:** Each Payment is associated with a single **Booking**. |
+
+
+## Feature Breakdown
+
+This project simulates a full-stack booking platform by implementing the following core features:
+
+| Feature | Contribution to the Project |
+| :--- | :--- |
+| **User Management & Authentication** | Handles user registration, login, and authorization. This ensures secure access and differentiates between **Guests** (can book) and **Hosts** (can list properties), which is foundational for the entire platform. |
+| **Property Management** | Allows authenticated **Hosts** to create, read, update, and delete their property listings. This forms the core inventory of the application, including details like pricing, description, and availability. |
+| **Search & Filtering System** | Enables **Guests** to discover properties based on criteria such as location, dates, and price range. It's crucial for the user experience and the core mechanism for matching supply with demand. |
+| **Booking & Reservation System** | Manages the process of reserving a property for specific dates and updating availability. This feature is central to the business logic, ensuring double-booking is prevented and reservations are tracked. |
+| **Payment System Integration** | Processes financial transactions for confirmed bookings securely. It ensures the platform can monetize the service and handle refunds or transaction status updates reliably. |
+| **Review & Rating System** | Allows **Guests** to submit feedback after a stay. This builds trust within the community, provides valuable information for future guests, and helps hosts improve their listings. |
