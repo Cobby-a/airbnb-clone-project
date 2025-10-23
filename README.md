@@ -86,3 +86,29 @@ Securing the backend APIs is paramount to protecting both the platform and its u
 | **Input Validation & Sanitization** | Checks all incoming data against expected formats and removes malicious code (like SQL injection or XSS attempts) before processing. | **Database Integrity & Security:** Protects the underlying MySQL database from malicious attacks and ensures that only clean, expected data is stored. |
 | **Rate Limiting** | Restricts the number of API requests a user or IP address can make within a specific time window. | **Service Stability & Denial-of-Service (DoS) Prevention:** Protects the APIs from being overwhelmed or abused by bots or excessive traffic, ensuring continuous service availability. |
 | **Secure Payment Integration** | Ensures that sensitive payment information is never stored directly on the server but handled securely via a trusted third-party processor (e.g., Stripe, PayPal). | **Financial Security:** Critical for compliance (e.g., PCI DSS) and protecting users' financial details from breaches. |
+
+
+## CI/CD Pipeline
+
+The **CI/CD Pipeline** (Continuous Integration and Continuous Delivery/Deployment) is an automated approach to software development that brings significant speed and reliability to the entire process.
+
+### What is CI/CD?
+
+* **Continuous Integration (CI):** The practice where developers frequently merge their code changes into a central repository (like the main branch). Each merge automatically triggers an **automated build and test** sequence (e.g., running unit tests and integration tests) to immediately catch integration errors.
+* **Continuous Delivery/Deployment (CD):** The automated process of preparing and then releasing the code. **Continuous Delivery** means the application is always in a deployable state, ready to be pushed to staging/production. **Continuous Deployment** automates the final step, pushing code that passes all tests directly to production.
+
+### Why It's Important for the Project
+
+CI/CD is crucial for the Airbnb Clone project for several reasons:
+
+1.  **High Reliability:** Automated testing ensures that new features (like booking or property listing updates) don't introduce bugs or break existing functionality before reaching users.
+2.  **Faster Releases:** It eliminates manual, time-consuming steps in the deployment process, allowing for quicker delivery of bug fixes and new features.
+3.  **Consistency:** Using tools like **Docker** ensures the application runs in the exact same environment during testing, staging, and production, eliminating the dreaded "it works on my machine" problem.
+
+### Key Tools
+
+The following tools are commonly used to implement a CI/CD pipeline, and some will be integrated into this project:
+
+* **GitHub Actions** (or GitLab CI, Jenkins): The orchestration tool used to define the pipeline workflow (when to build, test, and deploy).
+* **Docker:** Used for **containerization** to package the application and its dependencies into a consistent, runnable unit.
+* **Testing Frameworks (e.g., Python's `unittest`, `pytest`):** Used to run the automated tests within the CI stage.
