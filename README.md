@@ -49,3 +49,13 @@ Used for containerization, ensuring the entire backend environment (including Dj
 
 #### GitHub Actions
 The Continuous Integration/Continuous Deployment (CI/CD) platform used to automate testing, building, and deployment workflows, ensuring a smooth and rapid release process.
+
+## Database Design
+
+| Entity | Key Fields | Relationships (One-to-Many/Many-to-Many) |
+| :--- | :--- | :--- |
+| **Users** | `id` (PK), `username`, `email`, `is_host` (Boolean), `password_hash` | **One-to-Many:** One User can create **many Properties** and **many Bookings** and **many Reviews**. |
+| **Properties** | `id` (PK), `host_id` (FK to Users), `title`, `price_per_night`, `is_available` | **One-to-One:** Each Property belongs to one **Host** (User). **One-to-Many:** One Property can have **many Bookings** and **many Reviews**. |
+| **Bookings** | `id` (PK), `user_id` (FK to Users), `property_id` (FK to Properties), `check_in_date`, `status` (e.g., Pending, Confirmed) | **One-to-One:** Belongs to one **User** (Guest) and one **Property**. **One-to-One:** A Booking can have one associated **Payment**. |
+| **Reviews** | `id` (PK), `user_id` (FK to Users), `property_id` (FK to Properties), `rating` (1-5), `comment` | **One-to-One:** Belongs to one **User** and one **Property**. **One-to-Many:** A **Property** can have many **User** ratings.|
+| **Payments** | `id` (PK), `booking_id` (FK to Bookings), `amount`, `transaction_status`, `payment_method` | **One-to-One:** Each Payment is associated with a single **Booking**. |
