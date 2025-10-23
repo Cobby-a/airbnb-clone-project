@@ -73,3 +73,16 @@ This project simulates a full-stack booking platform by implementing the followi
 | **Booking & Reservation System** | Manages the process of reserving a property for specific dates and updating availability. This feature is central to the business logic, ensuring double-booking is prevented and reservations are tracked. |
 | **Payment System Integration** | Processes financial transactions for confirmed bookings securely. It ensures the platform can monetize the service and handle refunds or transaction status updates reliably. |
 | **Review & Rating System** | Allows **Guests** to submit feedback after a stay. This builds trust within the community, provides valuable information for future guests, and helps hosts improve their listings. |
+
+
+## API Security
+
+Securing the backend APIs is paramount to protecting both the platform and its users. The following measures will be implemented to ensure a robust security posture:
+
+| Security Measure | Description | Crucial for Project Area |
+| :--- | :--- | :--- |
+| **Authentication (Token-Based)** | Verifies the identity of every user (Guest or Host) attempting to access protected resources. | **User Data & Identity:** Ensures only the legitimate user can access or modify their profile, bookings, and property listings. |
+| **Authorization (Permissions)** | Defines what an authenticated user is *allowed* to do. For example, a Host can only modify their own properties, and a Guest cannot create a listing. | **Property & Data Integrity:** Prevents unauthorized creation, modification, or deletion of other users' listings or bookings. |
+| **Input Validation & Sanitization** | Checks all incoming data against expected formats and removes malicious code (like SQL injection or XSS attempts) before processing. | **Database Integrity & Security:** Protects the underlying MySQL database from malicious attacks and ensures that only clean, expected data is stored. |
+| **Rate Limiting** | Restricts the number of API requests a user or IP address can make within a specific time window. | **Service Stability & Denial-of-Service (DoS) Prevention:** Protects the APIs from being overwhelmed or abused by bots or excessive traffic, ensuring continuous service availability. |
+| **Secure Payment Integration** | Ensures that sensitive payment information is never stored directly on the server but handled securely via a trusted third-party processor (e.g., Stripe, PayPal). | **Financial Security:** Critical for compliance (e.g., PCI DSS) and protecting users' financial details from breaches. |
